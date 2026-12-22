@@ -4,7 +4,8 @@
             [tic-tac-toe.bot-moves]
             [tic-tac-toe.eval-board :as eval-board]
             [tic-tac-toe.player :as player]
-            [tic-tac-toe.render-screen :refer [render-screen]]))
+            [tic-tac-toe.render-screen :refer [render-screen]]
+            [tic-tac-toe.state :refer [reset-state!]]))
 
 (defn- on-click [state move]
   (let [board (:board @state)
@@ -15,18 +16,18 @@
            :game-state (eval-board/score new-board)
            :human? (if (= 1 (:mode @state)) true false))))
 
-(defn- set-token [state n]
-  (let [val (nth (:board @state) n)]
-    (when (keyword? val) (string/capitalize (name val)))))
+(defn- square-token [val]
+  (when (keyword? val) (name val)))
 
 (defn- board-square [state n]
-  (let [token (set-token state n)]
+  (let [token (square-token (nth (:board @state) n))]
     [:button.board-square {:id       (str "index-" n)
+                           :class    (some->> token (str "token-"))
                            :on-click (partial on-click state n)
                            :disabled (or (not (:human? @state))
                                          (not= :in-progress (:game-state @state))
                                          (some? token))}
-     token]))
+     (some-> token string/capitalize)]))
 
 (defn defer [f] (js/setTimeout f 0))
 
@@ -62,21 +63,10 @@
        (str player "'s turn!")
        game-state))])
 
-(defn- reset-state [state]
-  (reset! state {:current-screen  :mode-selection
-                 :mode            nil
-                 :board           nil
-                 :first-ai-level  nil
-                 :second-ai-level nil
-                 :player          :x
-                 :human?          true
-                 :game-state      :in-progress
-                 :ui              :gui}))
-
 (defmethod render-screen :play [state]
   [:div#board-wrapper
    [play-heading state]
    [render-board state]
    (when (not= :in-progress (:game-state @state))
-     [:button#restart {:on-click (partial reset-state state)} "Restart"])]
+     [:button#restart {:on-click (partial reset-state! state)} "Restart"])]
   )

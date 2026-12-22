@@ -30,6 +30,18 @@
            [:#restart {:width "100%"
                        :margin "2rem auto"}]
 
+           [:#reset {:display          "block"
+                     :margin           "2rem auto"
+                     :padding          "0.6rem 1.5rem"
+                     :border-radius    "10px"
+                     :font-size        "1rem"
+                     :color            "whitesmoke"
+                     :background-color "transparent"
+                     :border           "1px solid rgba(245, 245, 245, 0.6)"
+                     :cursor           "pointer"}]
+
+           [:#reset:hover {:background-color "rgba(245, 245, 245, 0.12)"}]
+
            [:.selection-btn
             :.select-board-btn {:width  "420px"
                                 :margin "1rem auto"}]

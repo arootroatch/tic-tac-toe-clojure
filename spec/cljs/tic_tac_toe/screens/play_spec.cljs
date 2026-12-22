@@ -83,6 +83,14 @@
       (should-select "#board-wrapper")
       (should-select ".three-grid"))
 
+    (it "marks each played square with its token's class, for styling"
+      (swap! state assoc :board [:x :o 3 4 5 6 7 8 9])
+      (wire/flush)
+      (should-select "#index-0.token-x")
+      (should-select "#index-1.token-o")
+      (should-not-select "#index-2.token-x")
+      (should-not-select "#index-2.token-o"))
+
     (it "buttons have IDs 0-8"
       (doseq [n (range 9)]
         (should-select (str "#index-" n))))
