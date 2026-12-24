@@ -3,45 +3,54 @@
 }
 
 :root {
-  --teal: #5cc6dc;
+  --raised-shadow: inset 0 1px 0 rgb(255 255 255 / 0.07), 0 1px 2px rgb(0 0 0 / 0.35), 0 24px 48px -20px rgb(0 0 0 / 0.65);
+  --token-x: var(--text);
   --cell3: clamp(4.5rem, 22vw, 6.5rem);
-  --line: #c2259e;
+  --line: var(--accent);
+  --button-text: #300128;
+  --raised-sheen: linear-gradient(to bottom, rgb(255 255 255 / 0.035), transparent 45%);
+  --button-bg-hover: #fff;
   --text-muted: #cdb7c6;
+  --button-bg: #f6edf3;
   --key-shadow: rgb(0 0 0 / 0.45);
   --cell4: clamp(3.6rem, 17vw, 5rem);
+  --token-o: #e2ca9c;
   --key-edge: rgb(255 255 255 / 0.09);
   --text: #f6edf3;
   --key-top: color-mix(in srgb, #4e0642 45%, #240120);
-  --glow: rgb(224 79 184 / 0.13);
-  --card-shadow: inset 0 1px 0 rgb(255 255 255 / 0.07), 0 1px 2px rgb(0 0 0 / 0.35), 0 24px 48px -20px rgb(0 0 0 / 0.65);
+  --glow: color-mix(in srgb, #4e0642 70%, transparent);
   color-scheme: dark;
-  --accent: #e04fb8;
-  --sheen: rgb(255 255 255 / 0.035);
+  --accent: #e2ca9c;
   --bg: #1b0116;
   --bg-raised: #240120;
   --card-border: rgb(236 134 207 / 0.16);
+  --accent-strong: #efdfbf;
   --key-bottom: #240120;
 }
 
 @media (prefers-color-scheme: light) {
 
 :root {
-    --teal: #0b6f86;
-    --line: #c2259e;
+    --raised-shadow: inset 0 1px 0 #fff, 0 1px 2px rgb(48 1 40 / 0.08), 0 24px 48px -22px rgb(48 1 40 / 0.24);
+    --token-x: #4e0642;
+    --button-text: #fff;
+    --raised-sheen: linear-gradient(to bottom, rgb(255 255 255 / 0.6), transparent 45%);
+    --button-bg-hover: #300128;
     --text-muted: #5f4a59;
-    --key-shadow: rgb(125 20 104 / 0.22);
+    --button-bg: #4e0642;
+    --key-shadow: rgb(48 1 40 / 0.14);
+    --token-o: #8f6d2f;
     --key-edge: #fff;
     --text: #1d0a18;
     --key-top: #fff;
-    --glow: rgb(194 37 158 / 0.14);
-    --card-shadow: inset 0 1px 0 #fff, 0 1px 2px rgb(125 20 104 / 0.08), 0 24px 48px -22px rgb(125 20 104 / 0.28);
+    --glow: color-mix(in srgb, #4e0642 10%, transparent);
     color-scheme: light;
-    --accent: #a01d86;
-    --sheen: rgb(255 255 255 / 0.6);
-    --bg: #fbf6f9;
+    --accent: #4e0642;
+    --bg: #fff;
     --bg-raised: #fff;
-    --card-border: rgb(160 29 134 / 0.16);
-    --key-bottom: #f2e4ed;
+    --card-border: rgb(78 6 66 / 0.14);
+    --accent-strong: #300128;
+    --key-bottom: color-mix(in oklab, #4e0642 3%, #fff);
   }
 
 }
@@ -65,6 +74,19 @@ body {
 a {
   color: var(--accent);
   text-underline-offset: 0.18em;
+}
+
+a:hover {
+  color: var(--accent-strong);
+}
+
+.pointer-glow {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(circle 32vmax at var(--page-glow-x) var(--page-glow-y), var(--glow), transparent 100%), var(--bg);
+  transition: --page-glow-x 0.9s cubic-bezier(0.22, 1, 0.36, 1), --page-glow-y 0.9s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 :focus-visible {
@@ -93,7 +115,7 @@ a {
 }
 
 .wordmark-trade {
-  font-family: 'Architects Daughter', 'Comic Sans MS', cursive;
+  font-family: 'Syne Mono', ui-monospace, monospace;
   font-size: 0.85rem;
   color: var(--accent);
 }
@@ -132,11 +154,20 @@ h2 {
   padding: 1.5rem;
   min-height: calc(4 * var(--cell4) + 10rem + 3rem);
   align-content: center;
-  box-shadow: var(--card-shadow);
+  box-shadow: var(--raised-shadow);
   justify-items: stretch;
   border-radius: 14px;
   display: grid;
-  background: radial-gradient(ellipse 110% 90% at 30% 25%, var(--glow), transparent 75%), linear-gradient(to bottom, var(--sheen), transparent 45%), var(--bg-raised);
+  transition: --glow-x 0.5s cubic-bezier(0.22, 1, 0.36, 1), --glow-y 0.5s cubic-bezier(0.22, 1, 0.36, 1), --glow-strength 0.4s ease;
+  background: radial-gradient(ellipse 110% 90% at var(--glow-x) var(--glow-y), color-mix(in srgb, var(--glow) var(--glow-strength), transparent), transparent 75%), var(--raised-sheen), color-mix(in srgb, var(--bg-raised) 92%, transparent);
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+
+  .screen, #board-wrapper {
+    --glow-strength: 0%;
+  }
+
 }
 
 #board-wrapper {
@@ -236,7 +267,7 @@ h2 {
 .board-square {
   line-height: 1;
   width: var(--cell);
-  font-family: 'Architects Daughter', 'Comic Sans MS', cursive;
+  font-family: 'Syne Mono', ui-monospace, monospace;
   height: var(--cell);
   border: 0 solid var(--line);
   padding: 0;
@@ -246,7 +277,7 @@ h2 {
   font-size: calc(var(--cell) * 0.62);
   transition: background-color 0.2s;
   background: transparent;
-  color: var(--accent);
+  color: var(--token-x);
 }
 
 .three-grid .board-square:nth-child(3n), .four-grid .board-square:nth-child(4n) {
@@ -270,7 +301,7 @@ h2 {
 }
 
 .board-square.token-o {
-  color: var(--teal);
+  color: var(--token-o);
 }
 
 #restart, #reset {
@@ -285,13 +316,13 @@ h2 {
 
 #restart {
   justify-self: center;
-  color: #fff;
-  background: #c2259e;
+  color: var(--button-text);
+  background: var(--button-bg);
   border: 1px solid transparent;
 }
 
 #restart:hover {
-  background: #a01d86;
+  background: var(--button-bg-hover);
 }
 
 #reset {

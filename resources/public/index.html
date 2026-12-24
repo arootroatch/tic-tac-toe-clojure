@@ -7,14 +7,24 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Inter:wght@400;600&family=Syne+Mono&display=swap">
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Syne+Mono&display=swap">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/core-js/3.13.1/minified.js" type="text/javascript"></script>
     <script src="./cljs/goog/base.js" type="text/javascript"></script>
     <script src="./cljs/tic_tac_toe.js" type="text/javascript"></script>
     <script type="text/javascript">goog.require("tic_tac_toe.main")</script>
     <link type="text/css" rel="stylesheet" href="./css/ttt.css"/>
+    <style>
+        /* Registered so CSS eases the glows (ttt.css); Garden doesn't write
+           @property rules. Each rests where its initial value puts it. */
+        @property --page-glow-x { syntax: '<percentage>'; inherits: false; initial-value: 50%; }
+        @property --page-glow-y { syntax: '<percentage>'; inherits: false; initial-value: 30%; }
+        @property --glow-x { syntax: '<percentage>'; inherits: false; initial-value: 30%; }
+        @property --glow-y { syntax: '<percentage>'; inherits: false; initial-value: 25%; }
+        @property --glow-strength { syntax: '<percentage>'; inherits: false; initial-value: 100%; }
+    </style>
 </head>
 <body>
+<div class="pointer-glow" aria-hidden="true"></div>
 <header class="site-header">
     <a class="wordmark" href="https://arootroatch.dev/" aria-label="Alex Root-Roatch, home">
         <span class="wordmark-name">Alex Root-Roatch</span>
@@ -26,6 +36,60 @@
 </main>
 <script type="text/javascript">
     tic_tac_toe.main.main()
+</script>
+<script type="text/javascript">
+    /*
+     * The one glow follows the pointer, as on arootroatch.dev: over the page,
+     * and inside the card under the pointer, fading out of a card it leaves.
+     * Only for a mouse, and not when the visitor prefers less motion. The
+     * card is looked up from the pointer's place each time, since the game
+     * swaps its screens (and a card can change under a still pointer).
+     */
+    (() => {
+        const canFollow = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+        const page = document.querySelector('.pointer-glow');
+        let pointer = null;
+        let active = null;
+        let frame = 0;
+
+        const hide = () => {
+            if (active) active.style.removeProperty('--glow-strength');
+            active = null;
+        };
+        const follow = () => {
+            frame = 0;
+            if (!pointer) return;
+            page.style.setProperty('--page-glow-x', `${(pointer.x / innerWidth) * 100}%`);
+            page.style.setProperty('--page-glow-y', `${(pointer.y / innerHeight) * 100}%`);
+            const card = document.elementFromPoint(pointer.x, pointer.y)?.closest('.screen, #board-wrapper');
+            if (card !== active) hide();
+            if (!card) return;
+            active = card;
+            const box = card.getBoundingClientRect();
+            card.style.setProperty('--glow-x', `${((pointer.x - box.left) / box.width) * 100}%`);
+            card.style.setProperty('--glow-y', `${((pointer.y - box.top) / box.height) * 100}%`);
+            card.style.setProperty('--glow-strength', '100%');
+        };
+        const request = () => {
+            if (canFollow.matches && !frame) frame = requestAnimationFrame(follow);
+        };
+
+        addEventListener('pointermove', (event) => {
+            if (event.pointerType !== 'mouse') return;
+            pointer = {x: event.clientX, y: event.clientY};
+            request();
+        }, {passive: true});
+        addEventListener('scroll', request, {passive: true});
+        addEventListener('click', () => setTimeout(request), {passive: true}); // a new screen under the pointer
+        document.documentElement.addEventListener('pointerleave', () => {
+            pointer = null;
+            cancelAnimationFrame(frame);
+            frame = 0;
+            page.style.removeProperty('--page-glow-x');
+            page.style.removeProperty('--page-glow-y');
+            hide();
+        });
+    })();
 </script>
 </body>
 </html>

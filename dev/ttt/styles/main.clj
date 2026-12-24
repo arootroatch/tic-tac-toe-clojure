@@ -1,55 +1,81 @@
 (ns ttt.styles.main
   "Dresses the game in arootroatch.dev's design, so it feels like the same
-  site when opened from there: deep plum and magenta, Syne Mono headings,
-  Inter text, hand-lettered tokens on a drafting grid, and raised cards and
-  keys. Follows the OS light/dark setting, as the portfolio does by default."
+  site when opened from there: deep plum with wheat in dark mode, white with
+  plum in light mode, Syne Mono headings and tokens, Inter text, raised cards
+  and keys, and the one plum glow that follows the pointer over the page and
+  inside the cards. Follows the OS light/dark setting, as the portfolio does
+  by default. The glows' registered properties and the script that moves them
+  live in index.html: Garden doesn't write @property rules."
   (:refer-clojure :exclude [rem])
   (:require [garden.stylesheet :refer [at-media]]
             [ttt.styles.core :refer :all]))
 
+;; The portfolio's palette (src/styles/global.css there).
+(def plum-900 "#1b0116")
+(def plum-850 "#240120")
+(def plum-800 "#300128")
+(def plum-700 "#4e0642")
+(def wheat "#e2ca9c")
+(def wheat-light "#efdfbf")
+(def wheat-deep "#8f6d2f")
+(def ink "#1d0a18")
+
 (def dark-theme
-  {:color-scheme  "dark"
-   :--bg          "#1b0116"
-   :--bg-raised   "#240120"
-   :--text        "#f6edf3"
-   :--text-muted  "#cdb7c6"
-   :--accent      "#e04fb8"
-   :--line        "#c2259e"
-   :--card-border "rgb(236 134 207 / 0.16)"
-   :--teal        "#5cc6dc"
-   :--glow        "rgb(224 79 184 / 0.13)"
-   :--sheen       "rgb(255 255 255 / 0.035)"
-   :--card-shadow (str "inset 0 1px 0 rgb(255 255 255 / 0.07), "
-                       "0 1px 2px rgb(0 0 0 / 0.35), "
-                       "0 24px 48px -20px rgb(0 0 0 / 0.65)")
-   :--key-top     "color-mix(in srgb, #4e0642 45%, #240120)"
-   :--key-bottom  "#240120"
-   :--key-edge    "rgb(255 255 255 / 0.09)"
-   :--key-shadow  "rgb(0 0 0 / 0.45)"})
+  {:color-scheme        "dark"
+   :--bg                plum-900
+   :--bg-raised         plum-850
+   :--text              "#f6edf3"
+   :--text-muted        "#cdb7c6"
+   :--accent            wheat
+   :--accent-strong     wheat-light
+   :--line              "var(--accent)"
+   :--card-border       "rgb(236 134 207 / 0.16)"
+   ;; The one glow color, over the page and inside the cards.
+   :--glow              (str "color-mix(in srgb, " plum-700 " 70%, transparent)")
+   :--raised-sheen      "linear-gradient(to bottom, rgb(255 255 255 / 0.035), transparent 45%)"
+   :--raised-shadow     (str "inset 0 1px 0 rgb(255 255 255 / 0.07), "
+                             "0 1px 2px rgb(0 0 0 / 0.35), "
+                             "0 24px 48px -20px rgb(0 0 0 / 0.65)")
+   :--key-top           (str "color-mix(in srgb, " plum-700 " 45%, " plum-850 ")")
+   :--key-bottom        plum-850
+   :--key-edge          "rgb(255 255 255 / 0.09)"
+   :--key-shadow        "rgb(0 0 0 / 0.45)"
+   ;; X takes the mode's main color and O the wheat.
+   :--token-x           "var(--text)"
+   :--token-o           wheat
+   ;; The primary button: ivory on plum here, plum on white in light mode.
+   :--button-bg         "#f6edf3"
+   :--button-bg-hover   "#fff"
+   :--button-text       plum-800})
 
 (def light-theme
-  {:color-scheme  "light"
-   :--bg          "#fbf6f9"
-   :--bg-raised   "#fff"
-   :--text        "#1d0a18"
-   :--text-muted  "#5f4a59"
-   :--accent      "#a01d86"
-   :--line        "#c2259e"
-   :--card-border "rgb(160 29 134 / 0.16)"
-   :--teal        "#0b6f86"
-   :--glow        "rgb(194 37 158 / 0.14)"
-   :--sheen       "rgb(255 255 255 / 0.6)"
-   :--card-shadow (str "inset 0 1px 0 #fff, "
-                       "0 1px 2px rgb(125 20 104 / 0.08), "
-                       "0 24px 48px -22px rgb(125 20 104 / 0.28)")
-   :--key-top     "#fff"
-   :--key-bottom  "#f2e4ed"
-   :--key-edge    "#fff"
-   :--key-shadow  "rgb(125 20 104 / 0.22)"})
+  {:color-scheme        "light"
+   :--bg                "#fff"
+   :--bg-raised         "#fff"
+   :--text              ink
+   :--text-muted        "#5f4a59"
+   :--accent            plum-700
+   :--accent-strong     plum-800
+   :--card-border       "rgb(78 6 66 / 0.14)"
+   :--glow              (str "color-mix(in srgb, " plum-700 " 10%, transparent)")
+   :--raised-sheen      "linear-gradient(to bottom, rgb(255 255 255 / 0.6), transparent 45%)"
+   :--raised-shadow     (str "inset 0 1px 0 #fff, "
+                             "0 1px 2px rgb(48 1 40 / 0.08), "
+                             "0 24px 48px -22px rgb(48 1 40 / 0.24)")
+   :--key-top           "#fff"
+   :--key-bottom        (str "color-mix(in oklab, " plum-700 " 3%, #fff)")
+   :--key-edge          "#fff"
+   :--key-shadow        "rgb(48 1 40 / 0.14)"
+   ;; The pale wheat is too faint on white: a deeper wheat for O.
+   :--token-x           plum-700
+   :--token-o           wheat-deep
+   :--button-bg         plum-700
+   :--button-bg-hover   plum-800
+   :--button-text       "#fff"})
 
 (def font-body "'Inter', system-ui, sans-serif")
 (def font-tech "'Syne Mono', ui-monospace, monospace")
-(def font-hand "'Architects Daughter', 'Comic Sans MS', cursive")
+(def ease-out "cubic-bezier(0.22, 1, 0.36, 1)")
 
 (def space-l "clamp(2rem, 1.6rem + 2vw, 3rem)")
 
@@ -90,6 +116,17 @@
 
            [:a {:color                 "var(--accent)"
                 :text-underline-offset "0.18em"}]
+           [:a:hover {:color "var(--accent-strong)"}]
+
+           ;; The page's glow, following the pointer (index.html). It rests up
+           ;; and to the middle, and stays there for touch and reduced motion.
+           [:.pointer-glow {:position       "fixed"
+                            :inset          0
+                            :z-index        -1
+                            :pointer-events "none"
+                            :background     (str "radial-gradient(circle 32vmax at var(--page-glow-x) var(--page-glow-y), "
+                                                 "var(--glow), transparent 100%), var(--bg)")
+                            :transition     (str "--page-glow-x 0.9s " ease-out ", --page-glow-y 0.9s " ease-out)}]
 
            [":focus-visible" {:outline        "2px solid var(--accent)"
                               :outline-offset "3px"
@@ -106,7 +143,7 @@
                         :color           "var(--text)"}]
            [:.wordmark-name {:font-family font-tech
                              :font-size   "1.2rem"}]
-           [:.wordmark-trade {:font-family font-hand
+           [:.wordmark-trade {:font-family font-tech
                               :font-size   "0.85rem"
                               :color       "var(--accent)"}]
 
@@ -139,10 +176,17 @@
              :padding       "1.5rem"
              :border        "1px solid var(--card-border)"
              :border-radius "14px"
-             :background    (str "radial-gradient(ellipse 110% 90% at 30% 25%, var(--glow), transparent 75%), "
-                                 "linear-gradient(to bottom, var(--sheen), transparent 45%), "
-                                 "var(--bg-raised)")
-             :box-shadow    "var(--card-shadow)"}]
+             ;; Lit from above, with the glow resting up and to the left; where
+             ;; the pointer can follow, it shows only under the pointer.
+             :background    (str "radial-gradient(ellipse 110% 90% at var(--glow-x) var(--glow-y), "
+                                 "color-mix(in srgb, var(--glow) var(--glow-strength), transparent), transparent 75%), "
+                                 "var(--raised-sheen), "
+                                 "color-mix(in srgb, var(--bg-raised) 92%, transparent)")
+             :box-shadow    "var(--raised-shadow)"
+             :transition    (str "--glow-x 0.5s " ease-out ", --glow-y 0.5s " ease-out ", --glow-strength 0.4s ease")}]
+
+           (at-media {:hover "hover" :pointer "fine" :prefers-reduced-motion "no-preference"}
+                     [:.screen :#board-wrapper {:--glow-strength "0%"}])
 
            [:#board-wrapper {:justify-items "center"}]
 
@@ -159,7 +203,7 @@
              :padding       "0.8rem 1rem"
              :cursor        "pointer"
              :box-shadow    key-shadow
-             :transition    "transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s, border-color 0.2s"}]
+             :transition    (str "transform 0.2s " ease-out ", box-shadow 0.2s, border-color 0.2s")}]
 
            [:.selection-btn:hover :.select-board-btn:hover
             {:border-color "var(--accent)"
@@ -189,7 +233,7 @@
            [:.preview-square-27 {:width "0.9rem" :height "0.9rem"}]
            [:.preview-square-20 {:width "0.675rem" :height "0.675rem"}]
 
-           ;; The board: hand-drawn tokens on a drafting grid, inner lines only.
+           ;; The board: tokens on a drafting grid, inner lines only.
            [:#board-wrapper
             [:.three-grid :.four-grid {:display               "grid"
                                        :grid-template-columns "repeat(var(--n), var(--cell))"
@@ -200,10 +244,10 @@
            [:.board-square {:width               "var(--cell)"
                             :height              "var(--cell)"
                             :padding             0
-                            :font-family         font-hand
+                            :font-family         font-tech
                             :font-size           "calc(var(--cell) * 0.62)"
                             :line-height         1
-                            :color               "var(--accent)"
+                            :color               "var(--token-x)"
                             :background          "transparent"
                             :border              "0 solid var(--line)"
                             :border-right-width  "1.5px"
@@ -222,7 +266,7 @@
 
            [:.board-square:disabled {:cursor "default"}]
            [:.board-square:focus-visible {:outline-offset "-4px"}]
-           [:.board-square.token-o {:color "var(--teal)"}]
+           [:.board-square.token-o {:color "var(--token-o)"}]
 
            [:#restart :#reset {:font          "inherit"
                                :font-weight   600
@@ -233,10 +277,10 @@
                                :transition    "background-color 0.2s, border-color 0.2s, color 0.2s"}]
 
            [:#restart {:justify-self "center"
-                       :color        "#fff"
-                       :background   "#c2259e"
+                       :color        "var(--button-text)"
+                       :background   "var(--button-bg)"
                        :border       "1px solid transparent"}]
-           [:#restart:hover {:background "#a01d86"}]
+           [:#restart:hover {:background "var(--button-bg-hover)"}]
 
            [:#reset {:color      "var(--text-muted)"
                      :background "transparent"
