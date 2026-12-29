@@ -18,12 +18,12 @@
   --key-edge: rgb(255 255 255 / 0.09);
   --text: #f6edf3;
   --key-top: color-mix(in srgb, #4e0642 45%, #240120);
-  --glow: color-mix(in srgb, #4e0642 70%, transparent);
+  --glow: color-mix(in srgb, #4e0642 30%, transparent);
   color-scheme: dark;
   --accent: #e2ca9c;
   --bg: #1b0116;
   --bg-raised: #240120;
-  --card-border: rgb(236 134 207 / 0.16);
+  --card-border: color-mix(in srgb, #c9a567 16%, transparent);
   --accent-strong: #efdfbf;
   --key-bottom: #240120;
 }

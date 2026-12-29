@@ -18,6 +18,7 @@
 (def wheat "#e2ca9c")
 (def wheat-light "#efdfbf")
 (def wheat-deep "#8f6d2f")
+(def oak "#c9a567")
 (def ink "#1d0a18")
 
 (def dark-theme
@@ -29,9 +30,9 @@
    :--accent            wheat
    :--accent-strong     wheat-light
    :--line              "var(--accent)"
-   :--card-border       "rgb(236 134 207 / 0.16)"
+   :--card-border       (str "color-mix(in srgb, " oak " 16%, transparent)")
    ;; The one glow color, over the page and inside the cards.
-   :--glow              (str "color-mix(in srgb, " plum-700 " 70%, transparent)")
+   :--glow              (str "color-mix(in srgb, " plum-700 " 30%, transparent)")
    :--raised-sheen      "linear-gradient(to bottom, rgb(255 255 255 / 0.035), transparent 45%)"
    :--raised-shadow     (str "inset 0 1px 0 rgb(255 255 255 / 0.07), "
                              "0 1px 2px rgb(0 0 0 / 0.35), "
