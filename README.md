@@ -1,10 +1,10 @@
 # Tic-Tac-Toe
 
-[![Tests and Deploy](https://github.com/arootroatch/tic-tac-toe-clojure/actions/workflows/test-and-deploy.yml/badge.svg)](https://github.com/arootroatch/tic-tac-toe-clojure/actions/workflows/test-and-deploy.yml)
+[![Tests](https://github.com/arootroatch/tic-tac-toe-clojure/actions/workflows/tests.yml/badge.svg)](https://github.com/arootroatch/tic-tac-toe-clojure/actions/workflows/tests.yml)
 
 A multi-frontend tic-tac-toe engine built in Clojure/ClojureScript, featuring three AI difficulty levels, multiple board sizes, and persistent game logging.
 
-**[Live Demo](https://tic-tac-toe-clojure.vercel.app)** — play in your browser
+**[Live Demo](https://www.arootroatch.dev/tic-tac-toe)** — play in your browser
 
 ## Features
 
