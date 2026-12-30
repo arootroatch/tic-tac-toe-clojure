@@ -1,337 +1,43 @@
-*, *:before, *:after {
-  box-sizing: border-box;
-}
-
 :root {
-  --raised-shadow: inset 0 1px 0 rgb(255 255 255 / 0.07), 0 1px 2px rgb(0 0 0 / 0.35), 0 24px 48px -20px rgb(0 0 0 / 0.65);
-  --token-x: var(--text);
-  --cell3: clamp(4.5rem, 22vw, 6.5rem);
-  --line: var(--accent);
-  --button-text: #300128;
-  --raised-sheen: linear-gradient(to bottom, rgb(255 255 255 / 0.035), transparent 45%);
-  --button-bg-hover: #fff;
-  --text-muted: #cdb7c6;
-  --button-bg: #f6edf3;
-  --key-shadow: rgb(0 0 0 / 0.45);
-  --cell4: clamp(3.6rem, 17vw, 5rem);
-  --token-o: #e2ca9c;
-  --key-edge: rgb(255 255 255 / 0.09);
-  --text: #f6edf3;
-  --key-top: color-mix(in srgb, #4e0642 45%, #240120);
-  --glow: color-mix(in srgb, #4e0642 30%, transparent);
-  color-scheme: dark;
-  --accent: #e2ca9c;
-  --bg: #1b0116;
-  --bg-raised: #240120;
-  --card-border: color-mix(in srgb, #c9a567 16%, transparent);
-  --accent-strong: #efdfbf;
-  --key-bottom: #240120;
-}
-
-@media (prefers-color-scheme: light) {
-
-:root {
-    --raised-shadow: inset 0 1px 0 #fff, 0 1px 2px rgb(48 1 40 / 0.08), 0 24px 48px -22px rgb(48 1 40 / 0.24);
-    --token-x: #4e0642;
-    --button-text: #fff;
-    --raised-sheen: linear-gradient(to bottom, rgb(255 255 255 / 0.6), transparent 45%);
-    --button-bg-hover: #300128;
-    --text-muted: #5f4a59;
-    --button-bg: #4e0642;
-    --key-shadow: rgb(48 1 40 / 0.14);
-    --token-o: #8f6d2f;
-    --key-edge: #fff;
-    --text: #1d0a18;
-    --key-top: #fff;
-    --glow: color-mix(in srgb, #4e0642 10%, transparent);
-    color-scheme: light;
-    --accent: #4e0642;
-    --bg: #fff;
-    --bg-raised: #fff;
-    --card-border: rgb(78 6 66 / 0.14);
-    --accent-strong: #300128;
-    --key-bottom: color-mix(in oklab, #4e0642 3%, #fff);
-  }
-
+  color-scheme: light dark;
 }
 
 body {
-  line-height: 1.65;
-  font-family: 'Inter', system-ui, sans-serif;
-  margin: 0;
-  align-items: center;
-  -webkit-font-smoothing: antialiased;
-  padding: 1.5rem 1.25rem 4rem;
-  flex-direction: column;
+  font-family: system-ui, sans-serif;
   text-align: center;
-  min-height: 100vh;
-  font-size: 1.05rem;
-  display: flex;
-  background: var(--bg);
-  color: var(--text);
-}
-
-a {
-  color: var(--accent);
-  text-underline-offset: 0.18em;
-}
-
-a:hover {
-  color: var(--accent-strong);
-}
-
-.pointer-glow {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background: radial-gradient(circle 32vmax at var(--page-glow-x) var(--page-glow-y), var(--glow), transparent 100%), var(--bg);
-  transition: --page-glow-x 0.9s cubic-bezier(0.22, 1, 0.36, 1), --page-glow-y 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-  border-radius: 4px;
-}
-
-.site-header {
-  width: min(100%, 72rem);
-  display: flex;
-  margin-bottom: 1rem;
-}
-
-.wordmark {
-  display: grid;
-  line-height: 1.05;
-  text-align: left;
-  text-decoration: none;
-  color: var(--text);
-}
-
-.wordmark-name {
-  font-family: 'Syne Mono', ui-monospace, monospace;
-  font-size: 1.2rem;
-}
-
-.wordmark-trade {
-  font-family: 'Syne Mono', ui-monospace, monospace;
-  font-size: 0.85rem;
-  color: var(--accent);
-}
-
-h1, h2 {
-  font-family: 'Syne Mono', ui-monospace, monospace;
-  font-weight: 400;
-  line-height: 1.1;
-  margin: 0;
-  text-wrap: balance;
-}
-
-h1 {
-  font-size: clamp(2.1rem, 1.5rem + 2.8vw, 3.2rem);
-  margin-bottom: 1.5rem;
-}
-
-h2 {
-  font-size: clamp(1.2rem, 1.1rem + 0.45vw, 1.45rem);
-  margin-bottom: 1rem;
-}
-
-#app {
-  width: min(100%, 34rem);
-}
-
-#app-wrapper {
-  display: grid;
-  justify-items: center;
 }
 
 .screen, #board-wrapper {
-  width: 100%;
-  gap: 0.625rem;
-  border: 1px solid var(--card-border);
-  padding: 1.5rem;
-  min-height: calc(4 * var(--cell4) + 10rem + 3rem);
-  align-content: center;
-  box-shadow: var(--raised-shadow);
-  justify-items: stretch;
-  border-radius: 14px;
   display: grid;
-  transition: --glow-x 0.5s cubic-bezier(0.22, 1, 0.36, 1), --glow-y 0.5s cubic-bezier(0.22, 1, 0.36, 1), --glow-strength 0.4s ease;
-  background: radial-gradient(ellipse 110% 90% at var(--glow-x) var(--glow-y), color-mix(in srgb, var(--glow) var(--glow-strength), transparent), transparent 75%), var(--raised-sheen), color-mix(in srgb, var(--bg-raised) 92%, transparent);
-}
-
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-
-  .screen, #board-wrapper {
-    --glow-strength: 0%;
-  }
-
-}
-
-#board-wrapper {
+  justify-content: center;
   justify-items: center;
-}
-
-#play-heading {
-  margin-bottom: 0.625rem;
-}
-
-.selection-btn, .select-board-btn {
-  border: 1px solid var(--card-border);
-  padding: 0.8rem 1rem;
-  cursor: pointer;
-  font-weight: 600;
-  font: inherit;
-  box-shadow: inset 0 1px 0 var(--key-edge), 0 1px 2px var(--key-shadow), 0 6px 14px -6px var(--key-shadow);
-  border-radius: 10px;
-  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s, border-color 0.2s;
-  background: linear-gradient(to bottom, var(--key-top), var(--key-bottom));
-  color: var(--text);
-}
-
-.selection-btn:hover, .select-board-btn:hover {
-  border-color: var(--accent);
-  box-shadow: inset 0 1px 0 var(--key-edge), 0 2px 4px var(--key-shadow), 0 8px 16px -10px color-mix(in srgb, var(--accent) 35%, transparent);
-}
-
-.selection-btn:active, .select-board-btn:active {
-  box-shadow: inset 0 2px 4px var(--key-shadow);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-
-  .selection-btn:hover, .select-board-btn:hover {
-    transform: translateY(-2px);
-  }
-  
-  .selection-btn:active, .select-board-btn:active {
-    transform: translateY(1px);
-    transition-duration: 0.05s;
-  }
-
+  gap: 0.625rem;
 }
 
 .select-board-btn {
   display: flex;
   align-items: center;
-  justify-content: center;
   gap: 1rem;
 }
 
-.select-board-btn .three-grid, .select-board-btn .four-grid {
+.three-grid {
   display: grid;
-  border: 1px solid var(--line);
+  grid-template-columns: repeat(3, auto);
 }
 
-.select-board-btn .three-grid {
-  grid-template-columns: repeat(3, 1fr);
-}
-
-.select-board-btn .four-grid {
-  grid-template-columns: repeat(4, 1fr);
+.four-grid {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
 }
 
 .preview-square-27, .preview-square-20 {
-  display: block;
-  border: 0.5px solid var(--line);
-}
-
-.preview-square-27 {
-  width: 0.9rem;
-  height: 0.9rem;
-}
-
-.preview-square-20 {
-  width: 0.675rem;
-  height: 0.675rem;
-}
-
-#board-wrapper .three-grid, #board-wrapper .four-grid {
-  display: grid;
-  grid-template-columns: repeat(var(--n), var(--cell));
-  margin-block: 0.625rem;
-}
-
-#board-wrapper .three-grid {
-  --n: 3;
-  --cell: var(--cell3);
-}
-
-#board-wrapper .four-grid {
-  --n: 4;
-  --cell: var(--cell4);
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 0.5px solid;
 }
 
 .board-square {
-  line-height: 1;
-  width: var(--cell);
-  font-family: 'Syne Mono', ui-monospace, monospace;
-  height: var(--cell);
-  border: 0 solid var(--line);
-  padding: 0;
-  border-right-width: 1.5px;
-  cursor: pointer;
-  border-bottom-width: 1.5px;
-  font-size: calc(var(--cell) * 0.62);
-  transition: background-color 0.2s;
-  background: transparent;
-  color: var(--token-x);
-}
-
-.three-grid .board-square:nth-child(3n), .four-grid .board-square:nth-child(4n) {
-  border-right-width: 0;
-}
-
-.three-grid .board-square:nth-child(n+7), .four-grid .board-square:nth-child(n+13) {
-  border-bottom-width: 0;
-}
-
-.board-square:not(:disabled):hover {
-  background: color-mix(in srgb, var(--accent) 10%, transparent);
-}
-
-.board-square:disabled {
-  cursor: default;
-}
-
-.board-square:focus-visible {
-  outline-offset: -4px;
-}
-
-.board-square.token-o {
-  color: var(--token-o);
-}
-
-#restart, #reset {
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
-  border-radius: 999px;
-  padding: 0.7em 1.4em;
-  margin-top: 1.5rem;
-  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
-}
-
-#restart {
-  justify-self: center;
-  color: var(--button-text);
-  background: var(--button-bg);
-  border: 1px solid transparent;
-}
-
-#restart:hover {
-  background: var(--button-bg-hover);
-}
-
-#reset {
-  color: var(--text-muted);
-  background: transparent;
-  border: 1px solid var(--card-border);
-}
-
-#reset:hover {
-  color: var(--text);
-  border-color: var(--accent);
+  width: 5rem;
+  height: 5rem;
+  font-size: 3rem;
 }
